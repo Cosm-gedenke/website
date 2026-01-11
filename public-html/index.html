@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>cosm</title>
+  <script src="https://unpkg.com/vue@3"></script>
+  <style>
+    body { font-family: Arial; margin: 0; background: #f7f7f7; }
+    .tab-header { display: flex; background: #333; }
+    .tab-header button {
+      flex: 1;
+      padding: 14px 16px;
+      color: white;
+      background: inherit;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      font-size: 16px;
+    }
+    .tab-header button:hover { background-color: #575757; }
+    .tab-header button.active { background-color: #0078d7; }
+    .tab-content { background: white; padding: 20px; border-top: 1px solid #ccc; min-height: 300px; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="tab-header">
+      <button v-for="tab in tabs"
+              :key="tab.name"
+              :class="{ active: currentTab === tab.name }"
+              @click="currentTab = tab.name">
+        {{ tab.label }}
+      </button>
+    </div>
+
+    <div class="tab-content">
+      <component :is="currentTab"></component>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
